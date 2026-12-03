@@ -10,3 +10,12 @@ jobs:
     uses: projectdiscovery/workflows/.github/workflows/auto-release.yaml@v1
     permissions:
       contents: write
+
+  publish:
+    needs: release
+    if: needs.release.outputs.tag != ''
+    uses: projectdiscovery/workflows/.github/workflows/goreleaser-publish.yaml@v1
+    permissions:
+      contents: write
+    with:
+      tag: ${{ needs.release.outputs.tag }}
